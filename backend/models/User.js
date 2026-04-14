@@ -15,13 +15,13 @@ const userSchema = new mongoose.Schema({
     required: true,
   },
   profilePicture: {
-    type: String, // URL
+    type: String, 
   },
   bio: {
     type: String,
   },
   skills: {
-    type: [String], // filled later by AI
+    type: [String], 
     default: [],
   },
   role: {
