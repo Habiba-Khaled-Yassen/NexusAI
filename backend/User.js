@@ -40,4 +40,12 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model('User', userSchema);
+userSchema.pre('save', function(next) {
+  if (this.role !== 'recruiter') {
+    this.status = undefined;
+  }
+  next();
+});
+
+const User = mongoose.model('User', userSchema);
+module.exports = User;
