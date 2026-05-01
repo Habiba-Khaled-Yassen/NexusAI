@@ -30,22 +30,28 @@ const userSchema = new mongoose.Schema({
     default: 'jobSeeker',
   },
   status: {
-    type: String,
-    enum: ['pending', 'approved', 'rejected'],
-    default: 'pending',
-  },
+  type: String,
+  enum: ['pending', 'approved', 'rejected'],
+  default: 'approved',
+},
   createdAt: {
     type: Date,
     default: Date.now,
   },
+  resetPasswordToken: {
+  type: String,
+  },
+  resetPasswordExpire: {
+  type: Date,
+  },
+  savedJobs: {
+  type: [mongoose.Schema.Types.ObjectId],
+  ref: 'JobPost',
+  default: [],
+},
 });
 
-userSchema.pre('save', function(next) {
-  if (this.role !== 'recruiter') {
-    this.status = undefined;
-  }
-  next();
-});
+
 
 const User = mongoose.model('User', userSchema);
 module.exports = User;
