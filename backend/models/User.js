@@ -30,10 +30,10 @@ const userSchema = new mongoose.Schema({
     default: 'jobSeeker',
   },
   status: {
-    type: String,
-    enum: ['pending', 'approved', 'rejected'],
-    default: 'pending',
-  },
+  type: String,
+  enum: ['pending', 'approved', 'rejected'],
+  default: 'approved',
+},
   createdAt: {
     type: Date,
     default: Date.now,
@@ -44,6 +44,11 @@ const userSchema = new mongoose.Schema({
   resetPasswordExpire: {
   type: Date,
   },
+  savedJobs: {
+  type: [mongoose.Schema.Types.ObjectId],
+  ref: 'JobPost',
+  default: [],
+},
 });
 
 
