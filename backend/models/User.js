@@ -38,14 +38,15 @@ const userSchema = new mongoose.Schema({
     type: Date,
     default: Date.now,
   },
+  resetPasswordToken: {
+  type: String,
+  },
+  resetPasswordExpire: {
+  type: Date,
+  },
 });
 
-userSchema.pre('save', function(next) {
-  if (this.role !== 'recruiter') {
-    this.status = undefined;
-  }
-  next();
-});
+
 
 const User = mongoose.model('User', userSchema);
 module.exports = User;
