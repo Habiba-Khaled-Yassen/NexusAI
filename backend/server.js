@@ -18,6 +18,9 @@ const userRoutes = require('./routes/userRoutes');
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/admin', userRoutes);
 
+const profileRoutes = require('./routes/profileRoutes');
+app.use('/api/v1/profile', profileRoutes);
+
 app.get('/', (req, res) => {
   res.send('GIU Nexus API is running...');
 });
