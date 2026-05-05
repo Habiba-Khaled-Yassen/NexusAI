@@ -127,7 +127,7 @@ exports.toggleSaveJob = async (req, res) => {
 
     const user = req.user;
     user.savedJobs = user.savedJobs || [];
-    
+
     const alreadySaved = user.savedJobs.some(id => id.equals(job._id));
 
     if (alreadySaved) {
@@ -139,6 +139,16 @@ exports.toggleSaveJob = async (req, res) => {
       await user.save();
       return res.status(200).json({ success: true, message: 'Job saved', saved: true });
     }
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+// GET /api/v1/jobs/saved — Job Seeker only
+exports.getSavedJobs = async (req, res) => {
+  try {
+    const user = req.user;
+    await user.populate('savedJobs');
+    res.status(200).json({ success: true, jobs: user.savedJobs });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
