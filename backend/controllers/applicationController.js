@@ -16,13 +16,16 @@ exports.getMyApplications = async (req, res) => {
 // PATCH /api/v1/applications/:id/status — Recruiter only
 exports.updateApplicationStatus = async (req, res) => {
   try {
-    const application = await Application.findById(req.params.id).populate('job');
-    if (!application) {
-      return res.status(404).json({ success: false, message: 'Application not found' });
-    }
+const application = await Application.findById(req.params.id).populate('job');
+if (!application) {
+  return res.status(404).json({ success: false, message: 'Application not found' });
+}
 
-    // Check recruiter owns the job
-    if (application.job.createdBy.toString() !== req.user._id.toString()) {
+if (!application.job) {
+  return res.status(404).json({ success: false, message: 'Associated job no longer exists' });
+}
+
+if (application.job.createdBy.toString() !== req.user._id.toString()) {
       return res.status(403).json({ success: false, message: 'Not authorised to update this application' });
     }
 
@@ -43,10 +46,16 @@ exports.updateApplicationStatus = async (req, res) => {
 // GET /api/v1/applications — Admin only
 exports.getAllApplications = async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 20;
-    const skip = (page - 1) * limit;
+    const MAX_LIMIT = 100;
+    const DEFAULT_LIMIT = 20;
+    const rawPage = parseInt(req.query.page, 10);
+    const rawLimit = parseInt(req.query.limit, 10);
+    const page = Number.isInteger(rawPage) && rawPage >= 1 ? rawPage : 1;
+    const limit = Number.isInteger(rawLimit) && rawLimit >= 1
+      ? Math.min(rawLimit, MAX_LIMIT)
+      : DEFAULT_LIMIT;
 
+    const skip = (page - 1) * limit;
     const total = await Application.countDocuments();
     const applications = await Application.find()
       .populate('user', 'name email')
@@ -117,29 +126,19 @@ exports.toggleSaveJob = async (req, res) => {
     }
 
     const user = req.user;
-    const alreadySaved = user.savedJobs && user.savedJobs.includes(job._id.toString());
+    user.savedJobs = user.savedJobs || [];
+    
+    const alreadySaved = user.savedJobs.some(id => id.equals(job._id));
 
     if (alreadySaved) {
-      user.savedJobs = user.savedJobs.filter(id => id.toString() !== job._id.toString());
+      user.savedJobs = user.savedJobs.filter(id => !id.equals(job._id));
       await user.save();
       return res.status(200).json({ success: true, message: 'Job removed from saved', saved: false });
     } else {
-      user.savedJobs = user.savedJobs || [];
       user.savedJobs.push(job._id);
       await user.save();
       return res.status(200).json({ success: true, message: 'Job saved', saved: true });
     }
-  } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
-  }
-};
-
-// GET /api/v1/jobs/saved — Job Seeker only
-exports.getSavedJobs = async (req, res) => {
-  try {
-    const user = req.user;
-    await user.populate('savedJobs');
-    res.status(200).json({ success: true, jobs: user.savedJobs });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
   }
