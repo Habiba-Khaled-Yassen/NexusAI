@@ -27,7 +27,7 @@ const applicationSchema = new mongoose.Schema(
   }
 );
 
-// Prevent a student from applying to the same job twice
+
 applicationSchema.index({ user: 1, job: 1 }, { unique: true });
 
 const Application = mongoose.model("Application", applicationSchema);

@@ -4,9 +4,9 @@
   "description": "GIU Nexus is a full-stack web application that connects university students with internships and jobs, while giving recruiters a smarter way to discover the right candidates. The platform integrates real AI capabilities powered by the Hugging Face Inference API for skill extraction, job classification, and personalized job recommendations.",
   "main": "index.js",
   "scripts": {
-  "start": "node backend/server.js",
-  "dev": "nodemon backend/server.js"
-},
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Mari121177/GIU-Nexus-.git"
