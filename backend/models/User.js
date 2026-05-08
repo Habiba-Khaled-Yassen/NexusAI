@@ -49,6 +49,12 @@ const userSchema = new mongoose.Schema({
   ref: 'JobPost',
   default: [],
 },
+otp: {
+  type: String,
+},
+otpExpire: {
+  type: Date,
+},
 });
 
 

@@ -1,6 +1,9 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
+// In-memory blacklist — stores invalidated tokens
+const tokenBlacklist = new Set();
+
 const protect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization;
@@ -10,8 +13,13 @@ const protect = async (req, res, next) => {
 
     const token = authHeader.split(' ')[1];
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = await User.findById(decoded.id).select('-password');
 
+    // reject if token is blacklisted
+    if (tokenBlacklist.has(token)) {
+      return res.status(401).json({ success: false, message: 'Token has been invalidated. Please login again.' });
+    }
+
+    req.user = await User.findById(decoded.id).select('-password');
     if (!req.user) {
       return res.status(401).json({ success: false, message: 'User not found' });
     }
@@ -31,4 +39,4 @@ const authorize = (...roles) => {
   };
 };
 
-module.exports = { protect, authorize };
+module.exports = { protect, authorize, tokenBlacklist };
