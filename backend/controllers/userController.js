@@ -81,11 +81,15 @@ exports.updateUserStatus = async (req, res, next) => {
 // Admin only. Permanently deletes a user account.
 exports.deleteUser = async (req, res, next) => {
   try {
-    const user = await User.findByIdAndDelete(req.params.id);
+    const user = await User.findById(req.params.id);
 
     if (!user) {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
+
+    await Application.deleteMany({ user: req.params.id });
+    await JobPost.deleteMany({ createdBy: req.params.id });
+    await user.deleteOne();
 
     res.status(200).json({ success: true, message: 'User deleted' });
   } catch (err) {
