@@ -16,16 +16,16 @@ exports.getMyApplications = async (req, res) => {
 // PATCH /api/v1/applications/:id/status — Recruiter only
 exports.updateApplicationStatus = async (req, res) => {
   try {
-const application = await Application.findById(req.params.id).populate('job');
-if (!application) {
-  return res.status(404).json({ success: false, message: 'Application not found' });
-}
+    const application = await Application.findById(req.params.id).populate('job');
+    if (!application) {
+      return res.status(404).json({ success: false, message: 'Application not found' });
+    }
 
-if (!application.job) {
-  return res.status(404).json({ success: false, message: 'Associated job no longer exists' });
-}
+    if (!application.job) {
+      return res.status(404).json({ success: false, message: 'Associated job no longer exists' });
+    }
 
-if (application.job.createdBy.toString() !== req.user._id.toString()) {
+    if (application.job.createdBy.toString() !== req.user._id.toString()) {
       return res.status(403).json({ success: false, message: 'Not authorised to update this application' });
     }
 
@@ -75,8 +75,10 @@ exports.getRecommendedJobs = async (req, res) => {
     const user = req.user;
     const jobs = await JobPost.find({ status: 'open' });
 
+    // ✅ FIX: always include score field even when skills are empty
     if (!user.skills || user.skills.length === 0) {
-      return res.status(200).json({ success: true, jobs });
+      const jobsWithZeroScore = jobs.map(j => ({ ...j.toObject(), score: 0 }));
+      return res.status(200).json({ success: true, jobs: jobsWithZeroScore });
     }
 
     const studentText = user.skills.join(', ');
@@ -89,8 +91,10 @@ exports.getRecommendedJobs = async (req, res) => {
         inputs: [studentText, ...jobTexts],
       });
     } catch (err) {
+      // ✅ FIX: always include score field even on HuggingFace failure
       console.error('HuggingFace error:', err);
-      return res.status(200).json({ success: true, jobs });
+      const jobsWithZeroScore = jobs.map(j => ({ ...j.toObject(), score: 0 }));
+      return res.status(200).json({ success: true, jobs: jobsWithZeroScore });
     }
 
     function cosineSimilarity(vecA, vecB) {
@@ -103,7 +107,7 @@ exports.getRecommendedJobs = async (req, res) => {
     const studentVec = embeddings[0];
     const scoredJobs = jobs.map((job, i) => ({
       ...job.toObject(),
-      score: cosineSimilarity(studentVec, embeddings[i + 1]),
+      score: parseFloat(cosineSimilarity(studentVec, embeddings[i + 1]).toFixed(4)),
     }));
 
     scoredJobs.sort((a, b) => b.score - a.score);
@@ -143,6 +147,7 @@ exports.toggleSaveJob = async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 };
+
 // GET /api/v1/jobs/saved — Job Seeker only
 exports.getSavedJobs = async (req, res) => {
   try {
