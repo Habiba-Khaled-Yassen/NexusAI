@@ -12,7 +12,12 @@ app.use(express.json());
 
 // Routes
 const authRoutes = require('./routes/authRoutes');
+const applicationRoutes = require('./routes/applicationRoutes');
+const jobSeekerRoutes = require('./routes/jobSeekerRoutes');
+
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/applications', applicationRoutes);
+app.use('/api/v1/jobs', jobSeekerRoutes);
 
 const userRoutes = require('./routes/userRoutes');
 app.use('/api/v1/users', userRoutes);
