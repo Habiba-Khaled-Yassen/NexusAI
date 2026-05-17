@@ -1,0 +1,1 @@
+export default function Modal({ children, onClose }) { return <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50"><div className="bg-white rounded-xl p-6 max-w-md w-full mx-4">{children}<button onClick={onClose} className="mt-4 text-sm text-gray-500 hover:underline">Close</button></div></div>; }

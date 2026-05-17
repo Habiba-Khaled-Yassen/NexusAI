@@ -1,0 +1,1 @@
+export default function ApplicationStatusBadge({ status }) { return <span className="text-xs bg-gray-100 rounded-full px-2 py-1">{status}</span>; }
