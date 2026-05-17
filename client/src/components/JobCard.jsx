@@ -1,0 +1,1 @@
+export default function JobCard() { return <div className="border rounded-xl p-4 text-gray-400 text-sm">JobCard placeholder</div>; }
