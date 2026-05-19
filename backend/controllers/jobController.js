@@ -20,7 +20,7 @@ const classifyJobCategory = async (description) => {
   }
 };
 
-// GET /api/v1/jobs — Public
+// GET jobs — Public
 const getAllJobs = async (req, res) => {
   try {
     const { keyword, location, type, status, page = 1, limit = 10 } = req.query;
@@ -41,7 +41,7 @@ const getAllJobs = async (req, res) => {
   }
 };
 
-// POST /api/v1/jobs — Recruiter (approved)
+// POST jobs — Recruiter (approved)
 const createJob = async (req, res) => {
   try {
     if (req.user.status !== 'approved') {
@@ -74,7 +74,7 @@ const createJob = async (req, res) => {
   }
 };
 
-// GET /api/v1/jobs/my-jobs — Recruiter
+// GET jobs/my-jobs — Recruiter
 const getMyJobs = async (req, res) => {
   try {
     const jobs = await JobPost.find({ createdBy: req.user._id }).sort({ createdAt: -1 });
@@ -84,7 +84,7 @@ const getMyJobs = async (req, res) => {
   }
 };
 
-// GET /api/v1/jobs/:id — Public
+// GET jobs/:id — Public
 const getJobById = async (req, res) => {
   try {
     const job = await JobPost.findById(req.params.id).populate('createdBy', 'name email');
@@ -96,7 +96,7 @@ const getJobById = async (req, res) => {
   }
 };
 
-// PATCH /api/v1/jobs/:id — Recruiter (owner)
+// PATCH jobs/:id — Recruiter (owner)
 const updateJob = async (req, res) => {
   try {
     const job = await JobPost.findById(req.params.id);
@@ -117,7 +117,7 @@ const updateJob = async (req, res) => {
   }
 };
 
-// DELETE /api/v1/jobs/:id — Recruiter (owner) or Admin
+// DELETE jobs/:id — Recruiter (owner) or Admin
 const deleteJob = async (req, res) => {
   try {
     const job = await JobPost.findById(req.params.id);
@@ -134,7 +134,7 @@ const deleteJob = async (req, res) => {
   }
 };
 
-// POST /api/v1/jobs/:jobId/apply — Job Seeker
+// POST jobs/:jobId/apply — Job Seeker
 const applyToJob = async (req, res) => {
   try {
     const job = await JobPost.findById(req.params.jobId);
@@ -157,7 +157,7 @@ const applyToJob = async (req, res) => {
   }
 };
 
-// GET /api/v1/jobs/:jobId/applicants — Recruiter (owner)
+// GET jobs/:jobId/applicants — Recruiter (owner)
 const getApplicants = async (req, res) => {
   try {
     const job = await JobPost.findById(req.params.jobId);
