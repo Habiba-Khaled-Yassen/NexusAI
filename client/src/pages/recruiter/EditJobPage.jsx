@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../../services/api';
 
-const JOB_TYPES = ['full-time', 'part-time', 'internship', 'remote'];
+const JOB_TYPES = ['full-time', 'part-time', 'internship'];
 
 export default function EditJobPage() {
   const { id } = useParams();
@@ -57,7 +57,7 @@ export default function EditJobPage() {
           .split('\n')
           .map((r) => r.trim())
           .filter(Boolean),
-        salary: form.salary || undefined,
+        salary: form.salary ? Number(form.salary) : undefined,
         totalSlots: form.totalSlots ? Number(form.totalSlots) : undefined,
       };
       const res = await api.patch(`/jobs/${id}`, payload);
@@ -159,8 +159,11 @@ export default function EditJobPage() {
           <label>Salary (optional)</label>
           <input
             name="salary"
+            type="number"
+            min="0"
             value={form.salary}
             onChange={handleChange}
+            placeholder="e.g. 3000"
           />
         </div>
         <div>

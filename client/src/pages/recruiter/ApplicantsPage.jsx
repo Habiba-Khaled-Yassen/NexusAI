@@ -22,7 +22,7 @@ export default function ApplicantsPage() {
       setLoading(true);
       const res = await api.get(`/jobs/${jobId}/applicants`);
       const data = res.data;
-      setApplicants(data.applicants || data);
+      setApplicants(data.applications || []);
       setJobTitle(data.jobTitle || '');
     } catch {
       setError('Failed to load applicants.');
@@ -39,7 +39,7 @@ export default function ApplicantsPage() {
       });
       setApplicants((prev) =>
         prev.map((a) =>
-          a.applicationId === applicationId || a._id === applicationId
+          a._id === applicationId
             ? { ...a, status: newStatus }
             : a
         )
@@ -79,15 +79,15 @@ export default function ApplicantsPage() {
           </thead>
           <tbody>
             {applicants.map((applicant, index) => {
-              const appId = applicant.applicationId || applicant._id;
+              const appId = applicant._id;
               return (
                 <tr key={appId}>
                   <td>{index + 1}</td>
-                  <td>{applicant.name}</td>
-                  <td>{applicant.email}</td>
+                  <td>{applicant.user?.name}</td>
+                  <td>{applicant.user?.email}</td>
                   <td>
-                    {applicant.skills?.length > 0
-                      ? applicant.skills.join(', ')
+                    {applicant.user?.skills?.length > 0
+                      ? applicant.user.skills.join(', ')
                       : '—'}
                   </td>
                   <td>{applicant.status}</td>
