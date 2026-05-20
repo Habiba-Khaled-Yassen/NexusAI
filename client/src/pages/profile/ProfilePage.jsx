@@ -14,7 +14,7 @@ export default function ProfilePage() {
   const fetchProfile = async () => {
     try {
       const res = await api.get('/profile');
-      setProfile(res.data);
+      setProfile(res.data.user);
     } catch {
       setError('Failed to load profile.');
     } finally {
@@ -72,7 +72,7 @@ export default function ProfilePage() {
           <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Skills</h2>
           <div className="flex flex-wrap gap-2 mb-4">
             {profile.skills && profile.skills.length > 0
-              ? profile.skills.map((skill, i) => <SkillChip key={i} skill={skill} />)
+              ? profile.skills.map((skill) => <SkillChip key={skill} skill={skill} />)
               : <p className="text-gray-400 italic text-sm">No skills extracted yet.</p>
             }
           </div>

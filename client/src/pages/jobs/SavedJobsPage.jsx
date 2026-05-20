@@ -21,7 +21,7 @@ export default function SavedJobsPage() {
 
   const handleUnsave = async (jobId) => {
     try {
-      await api.post(`jobs/${jobId}/save`);
+      await api.post(`/jobs/${jobId}/save`);
       setJobs(prev => prev.filter(j => j._id !== jobId));
       toast.success('Job removed from saved.');
     } catch {

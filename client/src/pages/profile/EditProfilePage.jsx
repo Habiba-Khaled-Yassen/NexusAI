@@ -13,7 +13,7 @@ export default function EditProfilePage() {
   useEffect(() => {
     api.get('/profile')
       .then(res => {
-        const { name, bio, profilePicture } = res.data;
+        const { name, bio, profilePicture } = res.data.user || {};
         setForm({ name: name || '', bio: bio || '', profilePicture: profilePicture || '' });
       })
       .catch(() => toast.error('Failed to load profile.'))
@@ -26,7 +26,7 @@ export default function EditProfilePage() {
     e.preventDefault();
     setSaving(true);
     try {
-      await api.patch('profile', form);
+      await api.patch('/profile', form);
       toast.success('Profile updated!');
       navigate('/profile');
     } catch (err) {
