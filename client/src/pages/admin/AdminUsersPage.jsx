@@ -111,6 +111,22 @@ export default function AdminUsersPage() {
                         Approve
                       </button>
                     )}
+                    {u.role === 'recruiter' && u.status === 'approved' && (
+                      <button
+                        onClick={() => updateStatus(u._id, 'rejected')}
+                        className="bg-yellow-500 text-white px-3 py-1 rounded-lg text-xs hover:bg-yellow-600"
+                      >
+                        Reject
+                      </button>
+                    )}
+                    {u.role === 'recruiter' && u.status === 'rejected' && (
+                      <button
+                        onClick={() => updateStatus(u._id, 'approved')}
+                        className="bg-green-600 text-white px-3 py-1 rounded-lg text-xs hover:bg-green-700"
+                      >
+                        Approve
+                      </button>
+                    )}
                     {u.role !== 'admin' && (
                       <button
                         onClick={() => deleteUser(u._id)}

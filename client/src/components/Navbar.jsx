@@ -43,7 +43,7 @@ export default function Navbar() {
             <>
               <Link to="/admin/dashboard" className="text-gray-600 hover:text-blue-600">Dashboard</Link>
               <Link to="/admin/recruiters" className="text-gray-600 hover:text-blue-600">Recruiters</Link>
-              <Link to="/admin/jobs" className="text-gray-600 hover:text-blue-600">Jobs</Link>
+              <Link to="/admin/jobs" className="text-gray-600 hover:text-blue-600">Manage Jobs</Link>
               <Link to="/admin/users" className="text-gray-600 hover:text-blue-600">Users</Link>
             </>
           )}
