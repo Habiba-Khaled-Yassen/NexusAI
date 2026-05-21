@@ -51,7 +51,7 @@ export default function MyApplicationsPage() {
               <div className="text-right shrink-0">
                 <ApplicationStatusBadge status={app.status} />
                 <p className="text-gray-400 text-xs mt-2">
-                  Applied {new Date(app.createdAt).toLocaleDateString()}
+                  Applied {app.createdAt ? new Date(app.createdAt).toLocaleDateString() : 'Recently'}
                 </p>
               </div>
             </div>
