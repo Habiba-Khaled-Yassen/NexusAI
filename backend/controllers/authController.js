@@ -11,7 +11,7 @@ const generateToken = (id) => {
   });
 };
 
-// POST /api/v1/auth/register
+// POST auth/register
 const register = async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
@@ -44,7 +44,7 @@ const register = async (req, res) => {
   }
 };
 
-// POST /api/v1/auth/login
+// POST auth/login
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -75,7 +75,7 @@ const login = async (req, res) => {
   }
 };
 
-// POST /api/v1/auth/logout
+// POST auth/logout
 // adds token to blacklist so it can't be reused
 const logout = async (req, res) => {
   try {
@@ -87,7 +87,7 @@ const logout = async (req, res) => {
   }
 };
 
-// POST /api/v1/auth/forgot-password
+// POST auth/forgot-password
 // generates OTP and sends it via email before allowing reset
 const forgotPassword = async (req, res) => {
   try {
@@ -115,7 +115,7 @@ const forgotPassword = async (req, res) => {
   
 };
 
-// POST /api/v1/auth/verify-otp
+// POST auth/verify-otp
 // verifies OTP then generates reset token
 const verifyOtp = async (req, res) => {
   try {
@@ -147,7 +147,7 @@ const verifyOtp = async (req, res) => {
   }
 };
 
-// PATCH /api/v1/auth/reset-password/:token
+// PATCH auth/reset-password/:token
 const resetPassword = async (req, res) => {
   try {
     const hashedToken = crypto

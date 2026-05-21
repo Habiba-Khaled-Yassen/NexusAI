@@ -38,7 +38,7 @@ export default function ResetPasswordPage() {
 
     setLoading(true);
     try {
-      // PATCH /api/v1/auth/reset-password/:token
+      // PATCH auth/reset-password/:token
       const { data } = await api.patch(`/auth/reset-password/${token}`, {
         password: form.password,
       });

@@ -2,7 +2,7 @@ const Application = require('../models/Application');
 const JobPost = require('../models/JobPost');
 const hf = require('../services/hfService');
 
-// GET /api/v1/applications/my — Job Seeker only
+// GET applications/my — Job Seeker only
 exports.getMyApplications = async (req, res) => {
   try {
     const applications = await Application.find({ user: req.user._id })
@@ -13,7 +13,7 @@ exports.getMyApplications = async (req, res) => {
   }
 };
 
-// PATCH /api/v1/applications/:id/status — Recruiter only
+// PATCH applications/:id/status — Recruiter only
 exports.updateApplicationStatus = async (req, res) => {
   try {
     const application = await Application.findById(req.params.id).populate('job');
@@ -43,7 +43,7 @@ exports.updateApplicationStatus = async (req, res) => {
   }
 };
 
-// GET /api/v1/applications — Admin only
+// GET applications — Admin only
 exports.getAllApplications = async (req, res) => {
   try {
     const MAX_LIMIT = 100;
@@ -69,7 +69,7 @@ exports.getAllApplications = async (req, res) => {
   }
 };
 
-// GET /api/v1/jobs/recommended — Job Seeker only
+// GET jobs/recommended — Job Seeker only
 exports.getRecommendedJobs = async (req, res) => {
   try {
     const user = req.user;
@@ -118,7 +118,7 @@ exports.getRecommendedJobs = async (req, res) => {
   }
 };
 
-// POST /api/v1/jobs/:id/save — Job Seeker only
+// POST jobs/:id/save — Job Seeker only
 exports.toggleSaveJob = async (req, res) => {
   try {
     const job = await JobPost.findById(req.params.id);
@@ -148,7 +148,7 @@ exports.toggleSaveJob = async (req, res) => {
   }
 };
 
-// GET /api/v1/jobs/saved — Job Seeker only
+// GET jobs/saved — Job Seeker only
 exports.getSavedJobs = async (req, res) => {
   try {
     const user = req.user;
