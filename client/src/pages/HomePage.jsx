@@ -54,7 +54,7 @@ export default function HomePage() {
         }}
       >
         <h1
-          className="text-4xl font-bold mb-3"
+          className="text-4xl mb-3"
           style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: '#EDE0CF' }}
         >
           Find Your Dream Job
