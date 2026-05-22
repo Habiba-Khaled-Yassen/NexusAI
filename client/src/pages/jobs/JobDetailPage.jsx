@@ -7,12 +7,12 @@ import SaveJobButton from '../../components/SaveJobButton';
 import { useAuth } from '../../context/AuthContext';
 
 const categoryColors = {
-  Frontend: 'bg-green-100 text-green-700',
-  Backend: 'bg-blue-100 text-blue-700',
-  'AI/ML': 'bg-purple-100 text-purple-700',
-  DevOps: 'bg-teal-100 text-teal-700',
+  Frontend:           'bg-green-100 text-green-700',
+  Backend:            'bg-blue-100 text-blue-700',
+  'AI/ML':            'bg-purple-100 text-purple-700',
+  DevOps:             'bg-teal-100 text-teal-700',
   'Data Engineering': 'bg-orange-100 text-orange-700',
-  Other: 'bg-gray-100 text-gray-700',
+  Other:              'bg-gray-100 text-gray-600',
 };
 
 export default function JobDetailPage() {
@@ -35,7 +35,7 @@ export default function JobDetailPage() {
       try {
         const res = await api.get(`/jobs/${id}`);
         setJob(res.data.job);
-      } catch (err) {
+      } catch {
         setError('Job not found.');
       } finally {
         setLoading(false);
@@ -49,9 +49,7 @@ export default function JobDetailPage() {
       if (!user || user.role !== 'jobSeeker') return;
       try {
         const res = await api.get('/applications/my');
-        const existing = res.data.applications.find(
-          (app) => app.job?._id === id
-        );
+        const existing = res.data.applications.find((app) => app.job?._id === id);
         if (existing) setAppStatus(existing.status);
       } catch {}
     };
@@ -80,58 +78,107 @@ export default function JobDetailPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
-      <button onClick={() => navigate(-1)} className="text-sm text-blue-600 hover:underline mb-6 block">
+
+      <button
+        onClick={() => navigate(-1)}
+        className="text-sm font-medium hover:underline mb-6 block"
+        style={{ color: '#560E1B' }}
+      >
         ← Back
       </button>
 
-      <div className="bg-white rounded-xl shadow p-8">
-        <div className="flex justify-between items-start mb-4">
+      <div
+        className="rounded-2xl p-8"
+        style={{
+          backgroundColor: '#FFFFFF',
+          border: '1px solid #EDE0CF',
+          boxShadow: '0 4px 20px rgba(86,14,27,0.08)',
+        }}
+      >
+        {/* Header */}
+        <div className="flex justify-between items-start mb-5">
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">{job.title}</h1>
-            <p className="text-gray-500">{job.company} — {job.location}</p>
+            <h1
+              className="text-2xl font-bold leading-snug"
+              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: '#3A0912' }}
+            >
+              {job.title}
+            </h1>
+            <p className="text-sm mt-1" style={{ color: '#8A7060' }}>
+              {job.company} — {job.location}
+            </p>
           </div>
           <SaveJobButton job={job} />
         </div>
 
-        <div className="flex gap-2 flex-wrap mb-6">
-          <span className={`text-xs font-medium px-2 py-1 rounded-full ${color}`}>
+        {/* Badges */}
+        <div className="flex gap-2 flex-wrap mb-7">
+          <span className={`text-xs font-medium px-3 py-1 rounded-full ${color}`}>
             {job.category || 'Other'}
           </span>
-          <span className="text-xs font-medium px-2 py-1 rounded-full bg-gray-100 text-gray-600">
+          <span
+            className="text-xs font-medium px-3 py-1 rounded-full"
+            style={{ backgroundColor: '#F2E8EA', color: '#560E1B' }}
+          >
             {job.type}
           </span>
           {job.salary && (
-            <span className="text-xs font-medium px-2 py-1 rounded-full bg-gray-100 text-gray-600">
+            <span
+              className="text-xs font-medium px-3 py-1 rounded-full"
+              style={{ backgroundColor: '#EDE0CF', color: '#3A0912' }}
+            >
               ${job.salary}/mo
             </span>
           )}
         </div>
 
-        <h2 className="font-semibold text-gray-700 mb-2">Description</h2>
-        <p className="text-gray-600 mb-6">{job.description}</p>
+        {/* Divider */}
+        <hr style={{ borderColor: '#EDE0CF', marginBottom: '24px' }} />
 
-        <h2 className="font-semibold text-gray-700 mb-2">Requirements</h2>
-        <ul className="list-disc list-inside text-gray-600 mb-6">
+        {/* Description */}
+        <h2
+          className="font-semibold text-sm uppercase tracking-wide mb-2"
+          style={{ color: '#560E1B' }}
+        >
+          Description
+        </h2>
+        <p className="text-sm leading-relaxed mb-7" style={{ color: '#4A3428' }}>
+          {job.description}
+        </p>
+
+        {/* Requirements */}
+        <h2
+          className="font-semibold text-sm uppercase tracking-wide mb-2"
+          style={{ color: '#560E1B' }}
+        >
+          Requirements
+        </h2>
+        <ul className="list-disc list-inside text-sm mb-7 space-y-1" style={{ color: '#4A3428' }}>
           {job.requirements.map((req, i) => <li key={i}>{req}</li>)}
         </ul>
 
         {/* Apply Section */}
         {user?.role === 'jobSeeker' && (
-          <div className="mt-6">
+          <div className="mt-6 pt-6" style={{ borderTop: '1px solid #EDE0CF' }}>
             {appStatus ? (
               <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-600">Your application:</span>
+                <span className="text-sm" style={{ color: '#6B5244' }}>Your application:</span>
                 <ApplicationStatusBadge status={appStatus} />
               </div>
             ) : (
               <button
                 onClick={() => setShowModal(true)}
-                className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
+                className="px-7 py-2.5 rounded-xl text-sm font-medium transition-opacity hover:opacity-90"
+                style={{ backgroundColor: '#560E1B', color: '#EDE0CF' }}
               >
                 Apply Now
               </button>
             )}
-            {applySuccess && <p className="text-green-600 mt-2 text-sm">Application submitted!</p>}
+            {applySuccess && (
+              <p className="text-sm mt-2" style={{ color: '#1A6B3A' }}>
+                Application submitted!
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -139,24 +186,50 @@ export default function JobDetailPage() {
       {/* Apply Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-6 w-full max-w-md shadow-lg">
-            <h2 className="text-lg font-semibold mb-4">Apply to {job.title}</h2>
+          <div
+            className="rounded-2xl p-7 w-full max-w-md"
+            style={{
+              backgroundColor: '#FAF5EE',
+              border: '1px solid #EDE0CF',
+              boxShadow: '0 8px 32px rgba(86,14,27,0.18)',
+            }}
+          >
+            <h2
+              className="text-lg font-semibold mb-5"
+              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: '#3A0912' }}
+            >
+              Apply to {job.title}
+            </h2>
             <textarea
               rows={4}
               placeholder="Cover letter (optional)..."
               value={coverLetter}
               onChange={(e) => setCoverLetter(e.target.value)}
-              className="w-full border rounded-lg px-3 py-2 text-sm mb-4"
+              className="w-full text-sm mb-4"
+              style={{
+                border: '1px solid #D0BBA0',
+                borderRadius: '10px',
+                padding: '10px 12px',
+                backgroundColor: '#FFFFFF',
+                color: '#1A0E0A',
+                outline: 'none',
+                resize: 'vertical',
+              }}
             />
             {applyError && <p className="text-red-500 text-sm mb-3">{applyError}</p>}
             <div className="flex gap-3 justify-end">
-              <button onClick={() => setShowModal(false)} className="text-sm text-gray-500 hover:underline">
+              <button
+                onClick={() => setShowModal(false)}
+                className="text-sm hover:underline"
+                style={{ color: '#8A7060' }}
+              >
                 Cancel
               </button>
               <button
                 onClick={handleApply}
                 disabled={applying}
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition"
+                className="px-5 py-2 rounded-xl text-sm font-medium transition-opacity hover:opacity-90 disabled:opacity-60"
+                style={{ backgroundColor: '#560E1B', color: '#EDE0CF' }}
               >
                 {applying ? 'Submitting...' : 'Submit'}
               </button>

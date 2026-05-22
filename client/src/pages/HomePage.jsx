@@ -45,17 +45,27 @@ export default function HomePage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
+
       {/* Hero */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-gray-800 mb-3">
-          Find Your Dream Job 🚀
+      <div
+        className="text-center mb-14 py-14 px-6 rounded-3xl"
+        style={{
+          background: 'linear-gradient(135deg, #3A0912 0%, #560E1B 60%, #7A1828 100%)',
+        }}
+      >
+        <h1
+          className="text-4xl font-bold mb-3"
+          style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: '#EDE0CF' }}
+        >
+          Find Your Dream Job
         </h1>
-        <p className="text-gray-500 mb-6">
+        <p className="mb-8 text-sm" style={{ color: '#D0BBA0' }}>
           Browse hundreds of opportunities matched to your skills.
         </p>
         <Link
           to="/jobs"
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+          className="inline-block px-7 py-3 rounded-xl text-sm font-medium transition-opacity hover:opacity-90"
+          style={{ backgroundColor: '#D0BBA0', color: '#3A0912' }}
         >
           Browse All Jobs
         </Link>
@@ -64,19 +74,26 @@ export default function HomePage() {
       {/* Recommended for You */}
       {isAuthenticated && user?.role === 'jobSeeker' && (
         <div className="mb-12">
-          <h2 className="text-xl font-bold text-gray-800 mb-4">
-            ⭐ Recommended for You
+          <h2
+            className="text-xl font-bold mb-5"
+            style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: '#3A0912' }}
+          >
+            Recommended for You
           </h2>
           {loadingRec ? (
             <Spinner size="md" />
           ) : recommended.length === 0 ? (
-            <p className="text-gray-500">
-              No recommendations yet.{' '}
-              <Link to="/profile" className="text-blue-600 hover:underline">
-                Extract your skills
-              </Link>{' '}
-              to get personalized matches!
-            </p>
+            <div
+              className="rounded-2xl px-6 py-8 text-center"
+              style={{ backgroundColor: '#F2E8EA', border: '1px solid #EDE0CF' }}
+            >
+              <p className="text-sm mb-2" style={{ color: '#6B5244' }}>
+                No recommendations yet.
+              </p>
+              <Link to="/profile" className="text-sm font-medium hover:underline" style={{ color: '#560E1B' }}>
+                Extract your skills to get personalized matches →
+              </Link>
+            </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {recommended.map((job) => (
@@ -86,7 +103,8 @@ export default function HomePage() {
           )}
           <Link
             to="/jobs/recommended"
-            className="text-sm text-blue-600 hover:underline mt-4 block"
+            className="text-sm font-medium hover:underline mt-4 block"
+            style={{ color: '#560E1B' }}
           >
             See all recommendations →
           </Link>
@@ -95,13 +113,18 @@ export default function HomePage() {
 
       {/* Trending Jobs */}
       <div>
-        <h2 className="text-xl font-bold text-gray-800 mb-4">🔥 Trending Jobs</h2>
+        <h2
+          className="text-xl font-bold mb-5"
+          style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: '#3A0912' }}
+        >
+          Trending Jobs
+        </h2>
         {loadingJobs ? (
           <Spinner size="lg" />
         ) : error ? (
           <p className="text-red-500">{error}</p>
         ) : jobs.length === 0 ? (
-          <p className="text-gray-500">No jobs available right now.</p>
+          <p style={{ color: '#8A7060' }}>No jobs available right now.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {jobs.map((job) => (
@@ -111,7 +134,8 @@ export default function HomePage() {
         )}
         <Link
           to="/jobs"
-          className="text-sm text-blue-600 hover:underline mt-6 block"
+          className="text-sm font-medium hover:underline mt-6 block"
+          style={{ color: '#560E1B' }}
         >
           View all jobs →
         </Link>
