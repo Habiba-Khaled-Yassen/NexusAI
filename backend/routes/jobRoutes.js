@@ -10,6 +10,7 @@ const {
   deleteJob,
   applyToJob,
   getApplicants,
+  generateCoverLetter,
 } = require('../controllers/jobController');
 
 router.get('/', getAllJobs);
@@ -20,5 +21,6 @@ router.patch('/:id', protect, authorize('recruiter'), updateJob);
 router.delete('/:id', protect, authorize('recruiter', 'admin'), deleteJob);
 router.post('/:jobId/apply', protect, authorize('jobSeeker'), applyToJob);
 router.get('/:jobId/applicants', protect, authorize('recruiter'), getApplicants);
+router.post('/:id/cover-letter', protect, authorize('jobSeeker'), generateCoverLetter);
 
 module.exports = router;

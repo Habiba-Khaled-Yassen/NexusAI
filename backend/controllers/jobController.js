@@ -79,7 +79,6 @@ const getMyJobs = async (req, res) => {
   try {
     const jobs = await JobPost.find({ createdBy: req.user._id }).sort({ createdAt: -1 });
 
-    // add applicant count to each job
     const jobsWithCount = await Promise.all(
       jobs.map(async (job) => {
         const count = await Application.countDocuments({ job: job._id });
@@ -185,6 +184,33 @@ const getApplicants = async (req, res) => {
   }
 };
 
+// POST jobs/:id/cover-letter — Job Seeker (Bonus)
+const generateCoverLetter = async (req, res, next) => {
+  try {
+    const job = await JobPost.findById(req.params.id);
+    if (!job) {
+      return res.status(404).json({ success: false, message: 'Job not found' });
+    }
+
+    const user = await User.findById(req.user._id);
+
+    const prompt = `Write a professional cover letter for a ${job.title} position at ${job.company}. The applicant has the following skills: ${user.skills?.join(', ') || 'various technical skills'}. Their background: ${user.bio || 'a motivated and detail-oriented professional'}. The job requires: ${job.requirements?.join(', ')}. Write a concise, professional cover letter in first person.`;
+
+    const result = await hf.textGeneration({
+      model: 'mistralai/Mistral-7B-Instruct-v0.1',
+      inputs: prompt,
+      parameters: { max_new_tokens: 350, temperature: 0.7 },
+    });
+
+    const raw = result.generated_text || '';
+    const coverLetter = raw.replace(prompt, '').trim();
+
+    res.status(200).json({ success: true, coverLetter });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getAllJobs,
   createJob,
@@ -194,4 +220,5 @@ module.exports = {
   deleteJob,
   applyToJob,
   getApplicants,
+  generateCoverLetter,
 };
