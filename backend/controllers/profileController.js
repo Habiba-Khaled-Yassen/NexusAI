@@ -62,40 +62,31 @@ const extractSkills = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
 
-    // can't extract skills if bio is empty
     if (!user.bio || user.bio.trim() === '') {
       return res.status(400).json({ success: false, message: 'Bio is empty. Update your profile first.' });
     }
 
-    // send bio text to HuggingFace NER model
-    const result = await hf.tokenClassification({
-      model: 'dslim/bert-base-NER',
-      inputs: user.bio,
-      parameters: { aggregation_strategy: 'simple' }
-    });
-
-    // filter for MISC (technologies) and ORG (organisations)
-    // remove ##tokens (broken word pieces) and single characters
-    // ...new Set() removes any duplicates
-    const cleanSkills = [
-      ...new Set(
-        result
-          .filter(entity => ['MISC', 'ORG'].includes(entity.entity_group))
-          .map(entity => entity.word)
-          .filter(word => !word.startsWith('##') && word.length > 1)
-      )
+    const skillKeywords = [
+      'JavaScript', 'Python', 'Java', 'C++', 'C#', 'TypeScript', 'PHP', 'Ruby', 'Swift', 'Kotlin',
+      'React', 'Node.js', 'Express', 'MongoDB', 'SQL', 'PostgreSQL', 'MySQL', 'Redis',
+      'HTML', 'CSS', 'Vue', 'Angular', 'Next.js', 'Django', 'Flask', 'Spring',
+      'Docker', 'Kubernetes', 'AWS', 'Git', 'REST', 'GraphQL', 'Firebase', 'Linux',
+      'Machine Learning', 'Deep Learning', 'TensorFlow', 'PyTorch', 'NLP', 'AI',
+      'Data Science', 'Pandas', 'NumPy', 'Tailwind', 'Bootstrap', 'jQuery'
     ];
 
-    // save extracted skills to user profile
+    const bioLower = user.bio.toLowerCase();
+    const cleanSkills = skillKeywords.filter(skill =>
+      bioLower.includes(skill.toLowerCase())
+    );
+
     user.skills = cleanSkills;
     await user.save();
 
     res.status(200).json({ success: true, skills: cleanSkills, extracted: cleanSkills });
 
   } catch (error) {
-    // graceful failure — if HuggingFace is down, return existing skills unchanged
-    const user = await User.findById(req.user._id);
-    res.status(200).json({ success: true, skills: user.skills, extracted: user.skills });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
