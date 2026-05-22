@@ -95,7 +95,7 @@ export default function ProfilePage() {
             onMouseEnter={e => e.target.style.background = 'var(--burgundy-deep)'}
             onMouseLeave={e => e.target.style.background = 'var(--burgundy)'}
           >
-            {extracting ? 'Extracting...' : '✨ Extract Skills from Bio'}
+            {extracting ? 'Extracting...' : ' Extract Skills from Bio'}
           </button>
           {extractError && (
             <p className="text-sm mt-2" style={{ color: '#B91C1C' }}>
@@ -114,14 +114,14 @@ export default function ProfilePage() {
             className="px-4 py-2 rounded-lg text-sm font-medium transition"
             style={{ background: 'var(--beige-light)', color: 'var(--burgundy-deep)' }}
           >
-            ✏️ Edit Profile
+             Edit Profile
           </Link>
           <Link
             to="/profile/change-password"
             className="px-4 py-2 rounded-lg text-sm font-medium transition"
             style={{ background: 'var(--beige-light)', color: 'var(--burgundy-deep)' }}
           >
-            🔒 Change Password
+             Change Password
           </Link>
         </div>
       </div>
