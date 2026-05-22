@@ -4,12 +4,12 @@ import Spinner from '../../components/Spinner';
 import toast from 'react-hot-toast';
 
 const CATEGORY_COLORS = {
-  Frontend: 'bg-green-100 text-green-700',
-  Backend: 'bg-blue-100 text-blue-700',
-  'AI/ML': 'bg-purple-100 text-purple-700',
-  DevOps: 'bg-teal-100 text-teal-700',
-  'Data Engineering': 'bg-orange-100 text-orange-700',
-  Other: 'bg-gray-100 text-gray-600',
+  Frontend:           { bg: '#EBF5EE', color: '#1A6B3A' },
+  Backend:            { bg: '#EEF2FB', color: '#1A3A6B' },
+  'AI/ML':            { bg: '#F2EEFB', color: '#5A2D9A' },
+  DevOps:             { bg: '#E6F5F4', color: '#0E6B63' },
+  'Data Engineering': { bg: '#FEF3E7', color: '#8A4500' },
+  Other:              { bg: '#F2E8EA', color: '#560E1B' },
 };
 
 export default function AdminJobsPage() {
@@ -45,7 +45,7 @@ export default function AdminJobsPage() {
 
       <div className="bg-white rounded-2xl shadow overflow-hidden">
         <table className="w-full text-sm text-left">
-          <thead className="bg-gray-50 text-gray-500 border-b">
+          <thead className="bg-gray-50 border-b">
             <tr>
               <th className="px-6 py-3">Title</th>
               <th className="px-6 py-3">Company</th>
@@ -56,35 +56,48 @@ export default function AdminJobsPage() {
             </tr>
           </thead>
           <tbody>
-            {jobs.map(job => (
-              <tr key={job._id} className="border-b last:border-0 hover:bg-gray-50">
-                <td className="px-6 py-4 font-medium">{job.title}</td>
-                <td className="px-6 py-4 text-gray-500">{job.company}</td>
-                <td className="px-6 py-4 text-gray-400 capitalize">{job.type}</td>
-                <td className="px-6 py-4">
-                  <span className={`text-xs px-2 py-1 rounded-full font-medium ${CATEGORY_COLORS[job.category] ?? CATEGORY_COLORS.Other}`}>
-                    {job.category ?? 'Other'}
-                  </span>
-                </td>
-                <td className="px-6 py-4">
-                  <span className={`text-xs px-2 py-1 rounded-full font-medium ${job.status === 'open' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-                    {job.status}
-                  </span>
-                </td>
-                <td className="px-6 py-4">
-                  <button
-                    onClick={() => deleteJob(job._id)}
-                    className="bg-red-500 text-white px-3 py-1 rounded-lg text-xs hover:bg-red-600"
-                  >
-                    Delete
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {jobs.map(job => {
+              const catStyle = CATEGORY_COLORS[job.category] ?? CATEGORY_COLORS.Other;
+              return (
+                <tr key={job._id} className="border-b last:border-0 hover:bg-gray-50">
+                  <td className="px-6 py-4 font-medium" style={{ color: '#1A0E0A' }}>{job.title}</td>
+                  <td className="px-6 py-4" style={{ color: '#6B5244' }}>{job.company}</td>
+                  <td className="px-6 py-4 capitalize" style={{ color: '#B09A80' }}>{job.type}</td>
+                  <td className="px-6 py-4">
+                    <span
+                      className="text-xs px-2 py-1 rounded-full font-medium"
+                      style={{ backgroundColor: catStyle.bg, color: catStyle.color }}
+                    >
+                      {job.category ?? 'Other'}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span
+                      className="text-xs px-2 py-1 rounded-full font-medium"
+                      style={job.status === 'open'
+                        ? { backgroundColor: '#EBF5EE', color: '#1A6B3A' }
+                        : { backgroundColor: '#F2E8EA', color: '#B09A80' }
+                      }
+                    >
+                      {job.status}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <button
+                      onClick={() => deleteJob(job._id)}
+                      className="px-3 py-1 rounded-lg text-xs font-medium transition-opacity hover:opacity-90"
+                      style={{ backgroundColor: '#9A1A1A', color: 'white' }}
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
         {jobs.length === 0 && (
-          <p className="text-center text-gray-400 py-10">No jobs found.</p>
+          <p className="text-center py-10" style={{ color: '#B09A80' }}>No jobs found.</p>
         )}
       </div>
     </div>
