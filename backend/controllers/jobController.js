@@ -78,7 +78,16 @@ const createJob = async (req, res) => {
 const getMyJobs = async (req, res) => {
   try {
     const jobs = await JobPost.find({ createdBy: req.user._id }).sort({ createdAt: -1 });
-    res.status(200).json({ success: true, jobs });
+
+    // add applicant count to each job
+    const jobsWithCount = await Promise.all(
+      jobs.map(async (job) => {
+        const count = await Application.countDocuments({ job: job._id });
+        return { ...job.toObject(), applicantCount: count };
+      })
+    );
+
+    res.status(200).json({ success: true, jobs: jobsWithCount });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
