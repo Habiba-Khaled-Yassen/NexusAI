@@ -5,6 +5,7 @@ import Spinner from '../../components/Spinner';
 import ApplicationStatusBadge from '../../components/ApplicationStatusBadge';
 import SaveJobButton from '../../components/SaveJobButton';
 import { useAuth } from '../../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const categoryColors = {
   Frontend:           'bg-green-100 text-green-700',
@@ -29,6 +30,7 @@ export default function JobDetailPage() {
   const [appStatus, setAppStatus] = useState(null);
   const [applyError, setApplyError] = useState('');
   const [applySuccess, setApplySuccess] = useState(false);
+  const [generating, setGenerating] = useState(false);
 
   useEffect(() => {
     const fetchJob = async () => {
@@ -68,6 +70,18 @@ export default function JobDetailPage() {
       setApplyError(err.response?.data?.message || 'Failed to apply.');
     } finally {
       setApplying(false);
+    }
+  };
+
+  const handleGenerateCoverLetter = async () => {
+    setGenerating(true);
+    try {
+      const { data } = await api.post(`/jobs/${id}/cover-letter`);
+      setCoverLetter(data.coverLetter);
+    } catch {
+      toast.error('Could not generate cover letter. Please try again.');
+    } finally {
+      setGenerating(false);
     }
   };
 
@@ -179,6 +193,32 @@ export default function JobDetailPage() {
                 Application submitted!
               </p>
             )}
+
+            {/* ── Bonus: AI Cover Letter ── */}
+            <div className="mt-6">
+              <button
+                onClick={handleGenerateCoverLetter}
+                disabled={generating}
+                className="w-full border-2 border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold rounded-lg py-2.5 text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {generating ? 'Generating...' : 'Generate Cover Letter Suggestion'}
+              </button>
+
+              {coverLetter && (
+                <div className="mt-4">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    AI-generated draft — edit before using
+                  </label>
+                  <textarea
+                    value={coverLetter}
+                    onChange={(e) => setCoverLetter(e.target.value)}
+                    rows={10}
+                    className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
+                  />
+                </div>
+              )}
+            </div>
+
           </div>
         )}
       </div>
