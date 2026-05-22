@@ -3,20 +3,19 @@ import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
 export default function SaveJobButton({ job }) {
-  const { user } = useAuth();
-  const [saved, setSaved] = useState(false);
+  const { isAuthenticated } = useAuth();
+  const [saved, setSaved] = useState(job.isSaved || false);
   const [loading, setLoading] = useState(false);
 
-  if (!user || user.role !== 'jobSeeker') return null;
-  if (job.status !== 'open') return null;
+  if (!isAuthenticated) return null;
 
-  const toggle = async () => {
+  const handleToggle = async () => {
     setLoading(true);
     try {
       const res = await api.post(`/jobs/${job._id}/save`);
       setSaved(res.data.saved);
-    } catch (err) {
-      console.error(err);
+    } catch {
+      // silently fail
     } finally {
       setLoading(false);
     }
@@ -24,12 +23,14 @@ export default function SaveJobButton({ job }) {
 
   return (
     <button
-      onClick={toggle}
-      disabled={loading}
-      className={`text-xl ${saved ? 'text-yellow-500' : 'text-gray-300'} hover:text-yellow-500 transition`}
+      onClick={handleToggle}
+      disabled={loading || job.status !== 'open'}
       title={saved ? 'Unsave' : 'Save'}
+      style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
     >
-      ★
+      <span style={{ fontSize: '18px', color: saved ? '#D0BBA0' : '#ccc' }}>
+        {saved ? '★' : '☆'}
+      </span>
     </button>
   );
 }

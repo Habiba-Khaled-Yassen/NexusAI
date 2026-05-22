@@ -11,10 +11,10 @@ export default function SavedJobsPage() {
 
   useEffect(() => {
     api.get('/jobs/saved')
-        .then(res => {
+      .then(res => {
         const data = res.data.jobs || res.data.data || res.data;
         setJobs(Array.isArray(data) ? data : []);
-        })
+      })
       .catch(() => toast.error('Failed to load saved jobs.'))
       .finally(() => setLoading(false));
   }, []);
@@ -33,12 +33,12 @@ export default function SavedJobsPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Saved Jobs</h1>
+      <h1 className="text-2xl font-bold mb-6" style={{ color: 'var(--burgundy-deep)' }}>Saved Jobs</h1>
 
       {jobs.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
+        <div className="text-center py-20" style={{ color: 'var(--text-muted)' }}>
           <p className="text-lg mb-3">You haven't saved any jobs yet.</p>
-          <Link to="/jobs" className="text-blue-600 underline text-sm">Browse Jobs</Link>
+          <Link to="/jobs" className="underline text-sm" style={{ color: 'var(--burgundy)' }}>Browse Jobs</Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -47,7 +47,8 @@ export default function SavedJobsPage() {
               <JobCard job={job} />
               <button
                 onClick={() => handleUnsave(job._id)}
-                className="mt-2 w-full py-2 text-sm text-red-500 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg transition font-medium"
+                className="mt-2 w-full py-2 text-sm rounded-lg transition font-medium"
+                style={{ background: 'var(--burgundy-soft)', color: 'var(--burgundy)', border: '1px solid rgba(86,14,27,0.2)' }}
               >
                 ✕ Unsave
               </button>

@@ -38,47 +38,69 @@ export default function JobListPage() {
     setFilters({ ...filters, [e.target.name]: e.target.value, page: 1 });
   };
 
+  const inputStyle = {
+    border: '1px solid #D0BBA0',
+    borderRadius: '10px',
+    padding: '8px 12px',
+    fontSize: '14px',
+    backgroundColor: '#FFFFFF',
+    color: '#1A0E0A',
+    outline: 'none',
+    width: '100%',
+  };
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">Browse Jobs</h1>
+
+      <h1
+        className="text-3xl font-bold mb-8"
+        style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: '#3A0912' }}
+      >
+        Browse Jobs
+      </h1>
 
       {/* Filters */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-        <input
-          name="keyword"
-          placeholder="Keyword..."
-          value={filters.keyword}
-          onChange={handleChange}
-          className="border rounded-lg px-3 py-2 text-sm"
-        />
-        <input
-          name="location"
-          placeholder="Location..."
-          value={filters.location}
-          onChange={handleChange}
-          className="border rounded-lg px-3 py-2 text-sm"
-        />
-        <select
-          name="type"
-          value={filters.type}
-          onChange={handleChange}
-          className="border rounded-lg px-3 py-2 text-sm"
-        >
-          <option value="">All Types</option>
-          <option value="full-time">Full-time</option>
-          <option value="part-time">Part-time</option>
-          <option value="internship">Internship</option>
-        </select>
-        <select
-          name="status"
-          value={filters.status}
-          onChange={handleChange}
-          className="border rounded-lg px-3 py-2 text-sm"
-        >
-          <option value="">All Status</option>
-          <option value="open">Open</option>
-          <option value="closed">Closed</option>
-        </select>
+      <div
+        className="rounded-2xl p-5 mb-8"
+        style={{ backgroundColor: '#F2E8EA', border: '1px solid #EDE0CF' }}
+      >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <input
+            name="keyword"
+            placeholder="Keyword..."
+            value={filters.keyword}
+            onChange={handleChange}
+            style={inputStyle}
+          />
+          <input
+            name="location"
+            placeholder="Location..."
+            value={filters.location}
+            onChange={handleChange}
+            style={inputStyle}
+          />
+          <select
+            name="type"
+            value={filters.type}
+            onChange={handleChange}
+            style={inputStyle}
+          >
+            <option value="">All Types</option>
+            <option value="full-time">Full-time</option>
+            <option value="part-time">Part-time</option>
+            <option value="internship">Internship</option>
+          </select>
+          <select
+            name="status"
+            value={filters.status}
+            onChange={handleChange}
+            style={inputStyle}
+          >
+            <option value="">All Status</option>
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
       </div>
 
       {/* Results */}
@@ -87,7 +109,7 @@ export default function JobListPage() {
       ) : error ? (
         <p className="text-red-500">{error}</p>
       ) : jobs.length === 0 ? (
-        <p className="text-gray-500">No jobs found.</p>
+        <p style={{ color: '#8A7060' }}>No jobs found.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {jobs.map((job) => (

@@ -43,6 +43,16 @@ export default function AdminUsersPage() {
     }
   };
 
+  const selectStyle = {
+    border: '1px solid #D0BBA0',
+    borderRadius: '0.5rem',
+    padding: '0.5rem 0.75rem',
+    fontSize: '0.875rem',
+    color: '#1A0E0A',
+    backgroundColor: '#FAF5EE',
+    outline: 'none',
+  };
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-10">
       <h1 className="text-3xl font-bold mb-6">All Users</h1>
@@ -52,7 +62,7 @@ export default function AdminUsersPage() {
         <select
           value={roleFilter}
           onChange={e => setRoleFilter(e.target.value)}
-          className="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          style={selectStyle}
         >
           <option value="">All Roles</option>
           <option value="jobSeeker">Job Seeker</option>
@@ -62,7 +72,7 @@ export default function AdminUsersPage() {
         <select
           value={statusFilter}
           onChange={e => setStatusFilter(e.target.value)}
-          className="border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          style={selectStyle}
         >
           <option value="">All Statuses</option>
           <option value="pending">Pending</option>
@@ -76,7 +86,7 @@ export default function AdminUsersPage() {
       ) : (
         <div className="bg-white rounded-2xl shadow overflow-hidden">
           <table className="w-full text-sm text-left">
-            <thead className="bg-gray-50 text-gray-500 border-b">
+            <thead className="bg-gray-50 border-b">
               <tr>
                 <th className="px-6 py-3">Name</th>
                 <th className="px-6 py-3">Email</th>
@@ -88,16 +98,21 @@ export default function AdminUsersPage() {
             <tbody>
               {users.map(u => (
                 <tr key={u._id} className="border-b last:border-0 hover:bg-gray-50">
-                  <td className="px-6 py-4 font-medium">{u.name}</td>
-                  <td className="px-6 py-4 text-gray-500">{u.email}</td>
-                  <td className="px-6 py-4 capitalize text-gray-600">{u.role}</td>
+                  <td className="px-6 py-4 font-medium" style={{ color: '#1A0E0A' }}>{u.name}</td>
+                  <td className="px-6 py-4" style={{ color: '#6B5244' }}>{u.email}</td>
+                  <td className="px-6 py-4 capitalize" style={{ color: '#6B5244' }}>{u.role}</td>
                   <td className="px-6 py-4">
                     {u.status ? (
-                      <span className={`text-xs px-2 py-1 rounded-full font-medium ${
-                        u.status === 'approved' ? 'bg-green-100 text-green-700'
-                        : u.status === 'pending' ? 'bg-yellow-100 text-yellow-700'
-                        : 'bg-red-100 text-red-600'
-                      }`}>
+                      <span
+                        className="text-xs px-2 py-1 rounded-full font-medium"
+                        style={
+                          u.status === 'approved'
+                            ? { backgroundColor: '#EBF5EE', color: '#1A6B3A' }
+                            : u.status === 'pending'
+                            ? { backgroundColor: '#FEF9E7', color: '#8A6D00' }
+                            : { backgroundColor: '#FDECEA', color: '#9A1A1A' }
+                        }
+                      >
                         {u.status}
                       </span>
                     ) : '—'}
@@ -106,7 +121,8 @@ export default function AdminUsersPage() {
                     {u.role === 'recruiter' && u.status === 'pending' && (
                       <button
                         onClick={() => updateStatus(u._id, 'approved')}
-                        className="bg-green-600 text-white px-3 py-1 rounded-lg text-xs hover:bg-green-700"
+                        className="px-3 py-1 rounded-lg text-xs font-medium transition-opacity hover:opacity-90"
+                        style={{ backgroundColor: '#1A6B3A', color: 'white' }}
                       >
                         Approve
                       </button>
@@ -114,7 +130,8 @@ export default function AdminUsersPage() {
                     {u.role === 'recruiter' && u.status === 'approved' && (
                       <button
                         onClick={() => updateStatus(u._id, 'rejected')}
-                        className="bg-yellow-500 text-white px-3 py-1 rounded-lg text-xs hover:bg-yellow-600"
+                        className="px-3 py-1 rounded-lg text-xs font-medium transition-opacity hover:opacity-90"
+                        style={{ backgroundColor: '#8A6D00', color: 'white' }}
                       >
                         Reject
                       </button>
@@ -122,7 +139,8 @@ export default function AdminUsersPage() {
                     {u.role === 'recruiter' && u.status === 'rejected' && (
                       <button
                         onClick={() => updateStatus(u._id, 'approved')}
-                        className="bg-green-600 text-white px-3 py-1 rounded-lg text-xs hover:bg-green-700"
+                        className="px-3 py-1 rounded-lg text-xs font-medium transition-opacity hover:opacity-90"
+                        style={{ backgroundColor: '#1A6B3A', color: 'white' }}
                       >
                         Approve
                       </button>
@@ -130,7 +148,8 @@ export default function AdminUsersPage() {
                     {u.role !== 'admin' && (
                       <button
                         onClick={() => deleteUser(u._id)}
-                        className="bg-red-500 text-white px-3 py-1 rounded-lg text-xs hover:bg-red-600"
+                        className="px-3 py-1 rounded-lg text-xs font-medium transition-opacity hover:opacity-90"
+                        style={{ backgroundColor: '#9A1A1A', color: 'white' }}
                       >
                         Delete
                       </button>
@@ -141,7 +160,7 @@ export default function AdminUsersPage() {
             </tbody>
           </table>
           {users.length === 0 && (
-            <p className="text-center text-gray-400 py-10">No users found.</p>
+            <p className="text-center py-10" style={{ color: '#B09A80' }}>No users found.</p>
           )}
         </div>
       )}
