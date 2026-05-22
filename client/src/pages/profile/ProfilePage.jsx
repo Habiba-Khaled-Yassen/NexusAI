@@ -43,62 +43,84 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
-      <div className="bg-white rounded-2xl shadow p-8">
+      <div className="bg-white rounded-2xl p-8" style={{ border: '1px solid var(--beige-light)', boxShadow: '0 2px 12px rgba(86,14,27,0.07)' }}>
 
         {/* Avatar + Name */}
         <div className="flex items-center gap-5 mb-8">
           <img
-            src={profile.profilePicture || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name)}&background=random`}
+            src={profile.profilePicture || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name)}&background=560E1B&color=FAF5EE`}
             alt="Profile"
-            className="w-20 h-20 rounded-full object-cover border-2 border-gray-200"
+            className="w-20 h-20 rounded-full object-cover border-2"
+            style={{ borderColor: 'var(--beige)' }}
           />
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">{profile.name}</h1>
-            <p className="text-gray-500 text-sm">{profile.email}</p>
-            <span className="inline-block mt-1 text-xs bg-blue-100 text-blue-700 rounded-full px-3 py-0.5 capitalize">{profile.role}</span>
+            <h1 className="text-2xl font-bold" style={{ color: 'var(--burgundy-deep)' }}>{profile.name}</h1>
+            <p className="text-sm mt-0.5" style={{ color: 'var(--text-muted)' }}>{profile.email}</p>
+            <span
+              className="inline-block mt-1 text-xs rounded-full px-3 py-0.5 capitalize"
+              style={{ background: 'var(--burgundy-soft)', color: 'var(--burgundy)' }}
+            >
+              {profile.role}
+            </span>
           </div>
         </div>
 
         {/* Bio */}
         <div className="mb-6">
-          <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-2">Bio</h2>
-          <p className="text-gray-600 leading-relaxed">
-            {profile.bio || <span className="text-gray-400 italic">No bio yet. <Link to="/profile/edit" className="text-blue-600 underline">Add one</Link></span>}
+          <h2 className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--text-muted)' }}>Bio</h2>
+          <p style={{ color: 'var(--text-mid)' }} className="leading-relaxed">
+            {profile.bio || (
+              <span className="italic" style={{ color: 'var(--text-muted)' }}>
+                No bio yet.{' '}
+                <Link to="/profile/edit" style={{ color: 'var(--burgundy)' }} className="underline">Add one</Link>
+              </span>
+            )}
           </p>
         </div>
 
         {/* Skills */}
         <div className="mb-8">
-          <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Skills</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--text-muted)' }}>Skills</h2>
           <div className="flex flex-wrap gap-2 mb-4">
             {profile.skills && profile.skills.length > 0
               ? profile.skills.map((skill) => <SkillChip key={skill} skill={skill} />)
-              : <p className="text-gray-400 italic text-sm">No skills extracted yet.</p>
+              : <p className="italic text-sm" style={{ color: 'var(--text-muted)' }}>No skills extracted yet.</p>
             }
           </div>
           <button
             onClick={handleExtractSkills}
             disabled={extracting}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition"
+            className="px-4 py-2 rounded-lg text-sm font-medium transition disabled:opacity-50"
+            style={{ background: 'var(--burgundy)', color: 'var(--beige-pale)' }}
+            onMouseEnter={e => e.target.style.background = 'var(--burgundy-deep)'}
+            onMouseLeave={e => e.target.style.background = 'var(--burgundy)'}
           >
             {extracting ? 'Extracting...' : '✨ Extract Skills from Bio'}
           </button>
           {extractError && (
-            <p className="text-red-500 text-sm mt-2">
+            <p className="text-sm mt-2" style={{ color: '#B91C1C' }}>
               {extractError}{' '}
               {extractError.toLowerCase().includes('bio') && (
-                <Link to="/profile/edit" className="underline text-blue-600">Update your bio</Link>
+                <Link to="/profile/edit" className="underline" style={{ color: 'var(--burgundy)' }}>Update your bio</Link>
               )}
             </p>
           )}
         </div>
 
         {/* Actions */}
-        <div className="flex gap-3 border-t pt-6">
-          <Link to="/profile/edit" className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-medium transition">
+        <div className="flex gap-3 border-t pt-6" style={{ borderColor: 'var(--beige-light)' }}>
+          <Link
+            to="/profile/edit"
+            className="px-4 py-2 rounded-lg text-sm font-medium transition"
+            style={{ background: 'var(--beige-light)', color: 'var(--burgundy-deep)' }}
+          >
             ✏️ Edit Profile
           </Link>
-          <Link to="/profile/change-password" className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-medium transition">
+          <Link
+            to="/profile/change-password"
+            className="px-4 py-2 rounded-lg text-sm font-medium transition"
+            style={{ background: 'var(--beige-light)', color: 'var(--burgundy-deep)' }}
+          >
             🔒 Change Password
           </Link>
         </div>

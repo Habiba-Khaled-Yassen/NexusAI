@@ -40,41 +40,44 @@ export default function EditProfilePage() {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-10">
-      <div className="bg-white rounded-2xl shadow p-8">
-        <h1 className="text-2xl font-bold text-gray-900 mb-6">Edit Profile</h1>
+      <div className="bg-white rounded-2xl p-8" style={{ border: '1px solid var(--beige-light)', boxShadow: '0 2px 12px rgba(86,14,27,0.07)' }}>
+        <h1 className="text-2xl font-bold mb-6" style={{ color: 'var(--burgundy-deep)' }}>Edit Profile</h1>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+            <label className="block text-sm font-medium mb-1" style={{ color: 'var(--text-mid)' }}>Name</label>
             <input
               name="name"
               value={form.name}
               onChange={handleChange}
               required
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none"
+              style={{ border: '1px solid var(--beige)', color: 'var(--text-dark)', background: 'var(--beige-pale)' }}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
+            <label className="block text-sm font-medium mb-1" style={{ color: 'var(--text-mid)' }}>Bio</label>
             <textarea
               name="bio"
               value={form.bio}
               onChange={handleChange}
               rows={5}
               placeholder="Tell recruiters about yourself, your experience, and your skills..."
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-vertical"
+              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none resize-vertical"
+              style={{ border: '1px solid var(--beige)', color: 'var(--text-dark)', background: 'var(--beige-pale)' }}
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Profile Picture URL</label>
+            <label className="block text-sm font-medium mb-1" style={{ color: 'var(--text-mid)' }}>Profile Picture URL</label>
             <input
               name="profilePicture"
               value={form.profilePicture}
               onChange={handleChange}
               placeholder="https://..."
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-lg px-3 py-2 text-sm focus:outline-none"
+              style={{ border: '1px solid var(--beige)', color: 'var(--text-dark)', background: 'var(--beige-pale)' }}
             />
           </div>
 
@@ -82,14 +85,16 @@ export default function EditProfilePage() {
             <button
               type="submit"
               disabled={saving}
-              className="bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition"
+              className="px-5 py-2 rounded-lg text-sm font-medium transition disabled:opacity-50"
+              style={{ background: 'var(--burgundy)', color: 'var(--beige-pale)' }}
             >
               {saving ? 'Saving...' : 'Save Changes'}
             </button>
             <button
               type="button"
               onClick={() => navigate('/profile')}
-              className="bg-gray-100 text-gray-700 px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition"
+              className="px-5 py-2 rounded-lg text-sm font-medium transition"
+              style={{ background: 'var(--beige-light)', color: 'var(--burgundy-deep)' }}
             >
               Cancel
             </button>
