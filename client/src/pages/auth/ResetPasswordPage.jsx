@@ -68,7 +68,7 @@ export default function ResetPasswordPage() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
       <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">Reset Password</h1>
+          <h1 className="text-3xl font-bold font-serif text-gray-900">Reset Password</h1>
           <p className="text-gray-500 mt-1">Choose your new password below.</p>
         </div>
 
