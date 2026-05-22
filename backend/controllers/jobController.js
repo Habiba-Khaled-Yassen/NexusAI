@@ -185,6 +185,33 @@ const getApplicants = async (req, res) => {
   }
 };
 
+export const generateCoverLetter = async (req, res, next) => {
+  try {
+    const job = await JobPost.findById(req.params.id);
+    if (!job) {
+      return res.status(404).json({ success: false, message: 'Job not found' });
+    }
+
+    const user = await User.findById(req.user._id);
+
+    const prompt = `Write a professional cover letter for a ${job.title} position at ${job.company}. The applicant has the following skills: ${user.skills?.join(', ') || 'various technical skills'}. Their background: ${user.bio || 'a motivated and detail-oriented professional'}. The job requires: ${job.requirements?.join(', ')}. Write a concise, professional cover letter in first person.`;
+
+    const hf = require('../services/hfService');
+    const result = await hf.textGeneration({
+      model: 'mistralai/Mistral-7B-Instruct-v0.1',
+      inputs: prompt,
+      parameters: { max_new_tokens: 350, temperature: 0.7 },
+    });
+
+    const raw = result.generated_text || '';
+    const coverLetter = raw.replace(prompt, '').trim();
+
+    res.status(200).json({ success: true, coverLetter });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getAllJobs,
   createJob,
