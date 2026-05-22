@@ -6,7 +6,7 @@ import Spinner from '../../components/Spinner';
 import toast from 'react-hot-toast';
 
 export default function ResetPasswordPage() {
-  const { token } = useParams(); // token comes from the URL
+  const { token } = useParams();
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -38,7 +38,6 @@ export default function ResetPasswordPage() {
 
     setLoading(true);
     try {
-      // PATCH /api/v1/auth/reset-password/:token
       const { data } = await api.patch(`/auth/reset-password/${token}`, {
         password: form.password,
       });
@@ -47,7 +46,6 @@ export default function ResetPasswordPage() {
       login(data.token, data.user);
       toast.success('Password reset successfully!');
 
-      // Redirect based on role
       const roleRedirect = {
         admin: '/admin/dashboard',
         recruiter: '/recruiter/dashboard',
@@ -65,10 +63,10 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">Reset Password</h1>
+          <h1 className="text-3xl font-serif text-gray-900">Reset Password</h1>
           <p className="text-gray-500 mt-1">Choose your new password below.</p>
         </div>
 
@@ -84,7 +82,7 @@ export default function ResetPasswordPage() {
               value={form.password}
               onChange={handleChange}
               placeholder="••••••"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autoComplete="new-password"
             />
@@ -100,7 +98,7 @@ export default function ResetPasswordPage() {
               value={form.confirmPassword}
               onChange={handleChange}
               placeholder="••••••"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autoComplete="new-password"
             />
@@ -117,9 +115,10 @@ export default function ResetPasswordPage() {
             disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400
                        text-white font-semibold rounded-lg py-2.5 text-sm
-                       transition-colors flex items-center justify-center gap-2"
+                       transition-colors flex items-center justify-center gap-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
-            {loading ? <Spinner size="sm" className="" /> : null}
+            {loading ? <Spinner size="sm" /> : null}
             {loading ? 'Resetting…' : 'Reset Password'}
           </button>
         </form>
@@ -128,7 +127,7 @@ export default function ResetPasswordPage() {
           Link expired?{' '}
           <Link
             to="/forgot-password"
-            className="text-blue-600 font-medium hover:underline"
+            className="text-blue-500 font-medium hover:underline"
           >
             Request a new one
           </Link>

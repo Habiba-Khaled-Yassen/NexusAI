@@ -17,7 +17,6 @@ export default function RegisterPage() {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  // Shows the pending-approval notice for recruiters after successful register
   const [pendingNotice, setPendingNotice] = useState(false);
 
   const handleChange = (e) => {
@@ -43,12 +42,9 @@ export default function RegisterPage() {
       const { data } = await api.post('/auth/register', form);
 
       if (data.user.status === 'pending') {
-        // Recruiter — show notice, don't redirect yet
-        // Still store auth so they're logged in
         login(data.token, data.user);
         setPendingNotice(true);
       } else {
-        // Job seeker — log in and go home
         login(data.token, data.user);
         toast.success(`Welcome, ${data.user.name}!`);
         navigate('/', { replace: true });
@@ -65,10 +61,9 @@ export default function RegisterPage() {
   // Pending approval screen shown to recruiters after register
   if (pendingNotice) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <div className="min-h-screen flex items-center justify-center px-4">
         <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8 text-center">
-          <div className="text-5xl mb-4">⏳</div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+          <h2 className="text-2xl font-serif text-gray-900 mb-2">
             Account Pending Approval
           </h2>
           <p className="text-gray-600 mb-6">
@@ -89,11 +84,11 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">GIU Nexus</h1>
+          <h1 className="text-3xl font-serif text-gray-900">GIU Nexus</h1>
           <p className="text-gray-500 mt-1">Create your account</p>
         </div>
 
@@ -109,7 +104,7 @@ export default function RegisterPage() {
               value={form.name}
               onChange={handleChange}
               placeholder="Sara Ahmed"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
@@ -125,7 +120,7 @@ export default function RegisterPage() {
               value={form.email}
               onChange={handleChange}
               placeholder="you@example.com"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autoComplete="email"
             />
@@ -143,7 +138,7 @@ export default function RegisterPage() {
               value={form.password}
               onChange={handleChange}
               placeholder="••••••"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autoComplete="new-password"
             />
@@ -156,8 +151,8 @@ export default function RegisterPage() {
             </label>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { value: 'jobSeeker', label: '🎓 Job Seeker' },
-                { value: 'recruiter', label: '🏢 Recruiter' },
+                { value: 'jobSeeker', label: 'Job Seeker' },
+                { value: 'recruiter', label: 'Recruiter' },
               ].map((opt) => (
                 <button
                   key={opt.value}
@@ -166,7 +161,7 @@ export default function RegisterPage() {
                   className={`border-2 rounded-lg py-2.5 text-sm font-medium transition-colors
                     ${
                       form.role === opt.value
-                        ? 'border-blue-600 bg-blue-50 text-blue-700'
+                        ? 'border-blue-600 bg-blue-50 text-blue-600'
                         : 'border-gray-200 text-gray-600 hover:border-gray-300'
                     }`}
                 >
@@ -189,16 +184,17 @@ export default function RegisterPage() {
             disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400
                        text-white font-semibold rounded-lg py-2.5 text-sm
-                       transition-colors flex items-center justify-center gap-2"
+                       transition-colors flex items-center justify-center gap-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
-            {loading ? <Spinner size="sm" className="" /> : null}
+            {loading ? <Spinner size="sm" /> : null}
             {loading ? 'Creating account…' : 'Create Account'}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
           Already have an account?{' '}
-          <Link to="/login" className="text-blue-600 font-medium hover:underline">
+          <Link to="/login" className="text-blue-500 font-medium hover:underline">
             Sign in
           </Link>
         </p>

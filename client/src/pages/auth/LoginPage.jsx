@@ -34,7 +34,6 @@ export default function LoginPage() {
       login(data.token, data.user);
       toast.success(`Welcome back, ${data.user.name}!`);
 
-      // Redirect based on role
       const from = location.state?.from?.pathname;
       if (from && from !== '/login') {
         navigate(from, { replace: true });
@@ -56,12 +55,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">GIU Nexus</h1>
-          <p className="text-gray-500 mt-1">Sign in to your account</p>
+          <h1 className="text-3xl font-serif text-gray-900">GIU Nexus</h1>
+          <p className="text-gray-500 mt-1 text-sm tracking-wide">Sign in to your account</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -76,7 +75,7 @@ export default function LoginPage() {
               value={form.email}
               onChange={handleChange}
               placeholder="you@example.com"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autoComplete="email"
             />
@@ -90,7 +89,7 @@ export default function LoginPage() {
               </label>
               <Link
                 to="/forgot-password"
-                className="text-xs text-blue-600 hover:underline"
+                className="text-xs text-blue-500 hover:underline"
               >
                 Forgot password?
               </Link>
@@ -101,7 +100,7 @@ export default function LoginPage() {
               value={form.password}
               onChange={handleChange}
               placeholder="••••••"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autoComplete="current-password"
             />
@@ -120,16 +119,17 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400
                        text-white font-semibold rounded-lg py-2.5 text-sm
-                       transition-colors flex items-center justify-center gap-2"
+                       transition-colors flex items-center justify-center gap-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
-            {loading ? <Spinner size="sm" className="" /> : null}
+            {loading ? <Spinner size="sm" /> : null}
             {loading ? 'Signing in…' : 'Sign In'}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
           Don't have an account?{' '}
-          <Link to="/register" className="text-blue-600 font-medium hover:underline">
+          <Link to="/register" className="text-blue-500 font-medium hover:underline">
             Register
           </Link>
         </p>
