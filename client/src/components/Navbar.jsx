@@ -35,7 +35,7 @@ export default function Navbar() {
               <Link
                 to="/register"
                 className="px-4 py-1.5 rounded-lg font-medium transition-opacity hover:opacity-90"
-                style={{ backgroundColor: '#D0BBA0', color: '#3A0912' }}
+                style={{ backgroundColor: '#3A0912', color: '#D0BBA0' }}
               >
                 Register
               </Link>
