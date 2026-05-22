@@ -67,10 +67,9 @@ export default function RegisterPage() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
         <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8 text-center">
-          <div className="text-5xl mb-4">⏳</div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-            Account Pending Approval
-          </h2>
+          <h2 className="text-2xl font-bold font-serif text-gray-900 mb-2">
+  Account Pending Approval
+</h2>
           <p className="text-gray-600 mb-6">
             Your recruiter account has been created successfully. An admin needs
             to approve it before you can post jobs. You'll be able to log in
@@ -93,7 +92,7 @@ export default function RegisterPage() {
       <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">GIU Nexus</h1>
+          <h1 className="text-3xl font-bold font-serif text-gray-900">GIU Nexus</h1>
           <p className="text-gray-500 mt-1">Create your account</p>
         </div>
 
@@ -156,8 +155,8 @@ export default function RegisterPage() {
             </label>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { value: 'jobSeeker', label: '🎓 Job Seeker' },
-                { value: 'recruiter', label: '🏢 Recruiter' },
+               { value: 'jobSeeker', label: 'Job Seeker' },
+{ value: 'recruiter', label: 'Recruiter' },
               ].map((opt) => (
                 <button
                   key={opt.value}

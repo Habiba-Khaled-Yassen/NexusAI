@@ -60,8 +60,8 @@ export default function LoginPage() {
       <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8">
         {/* Header */}
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">GIU Nexus</h1>
-          <p className="text-gray-500 mt-1">Sign in to your account</p>
+          <h1 className="text-3xl font-bold font-serif text-gray-900">GIU Nexus</h1>
+          <p className="text-gray-500 mt-1 text-sm tracking-wide">Sign in to your account</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
