@@ -197,7 +197,7 @@ const generateCoverLetter = async (req, res, next) => {
     const prompt = `Write a professional cover letter for a ${job.title} position at ${job.company}. The applicant has the following skills: ${user.skills?.join(', ') || 'various technical skills'}. Their background: ${user.bio || 'a motivated and detail-oriented professional'}. The job requires: ${job.requirements?.join(', ')}. Write a concise, professional cover letter in first person.`;
 
     const result = await hf.textGeneration({
-      model: 'mistralai/Mistral-7B-Instruct-v0.1',
+      model: 'HuggingFaceH4/zephyr-7b-beta',
       inputs: prompt,
       parameters: { max_new_tokens: 350, temperature: 0.7 },
     });
