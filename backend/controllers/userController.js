@@ -2,7 +2,7 @@ const User = require('../models/User');
 const JobPost = require('../models/JobPost');
 const Application = require('../models/Application');
 
-// ─── GET /api/v1/users ────────────────────────────────────────────────────────
+// ─── GET users ────────────────────────────────────────────────────────
 // Admin only. Returns paginated list, filterable by role and status.
 exports.getAllUsers = async (req, res, next) => {
   try {
@@ -29,7 +29,7 @@ exports.getAllUsers = async (req, res, next) => {
   }
 };
 
-// ─── GET /api/v1/users/:id ────────────────────────────────────────────────────
+// ─── GET users/:id ────────────────────────────────────────────────────
 // Admin only. Returns a single user by ID.
 exports.getUserById = async (req, res, next) => {
   try {
@@ -47,7 +47,7 @@ exports.getUserById = async (req, res, next) => {
   }
 };
 
-// ─── PATCH /api/v1/users/:id/status ──────────────────────────────────────────
+// ─── PATCH users/:id/status ──────────────────────────────────────────
 // Admin only. Approves, rejects, or resets a user's status.
 exports.updateUserStatus = async (req, res, next) => {
   try {
@@ -77,7 +77,7 @@ exports.updateUserStatus = async (req, res, next) => {
   }
 };
 
-// ─── DELETE /api/v1/users/:id ─────────────────────────────────────────────────
+// ─── DELETE users/:id ─────────────────────────────────────────────────
 // Admin only. Permanently deletes a user account.
 exports.deleteUser = async (req, res, next) => {
   try {
@@ -97,7 +97,7 @@ exports.deleteUser = async (req, res, next) => {
   }
 };
 
-// ─── GET /api/v1/admin/stats ──────────────────────────────────────────────────
+// ─── GET admin/stats ──────────────────────────────────────────────────
 // Admin only. Platform-wide statistics via aggregation pipelines.
 exports.getAdminStats = async (req, res, next) => {
   try {

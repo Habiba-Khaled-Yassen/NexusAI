@@ -2,7 +2,7 @@ const User = require('../models/User');
 const hf = require('../services/hfService');
 const bcrypt = require('bcryptjs');
 
-// GET /api/v1/profile
+// GET profile
 // Returns the logged-in user's profile
 // req.user is already available because protect middleware ran before this
 const getProfile = async (req, res) => {
@@ -13,7 +13,7 @@ const getProfile = async (req, res) => {
   }
 };
 
-// PATCH /api/v1/profile
+// PATCH profile
 // Updates name, bio, and/or profilePicture — all fields are optional
 // Only updates the logged-in user's own profile
 const updateProfile = async (req, res) => {
@@ -30,7 +30,7 @@ const updateProfile = async (req, res) => {
   }
 };
 
-// PATCH /api/v1/profile/change-password
+// PATCH profile/change-password
 // Lets a logged-in user change their password by providing their current one first
 // Different from forgot-password — this requires knowing the current password
 const changePassword = async (req, res) => {
@@ -55,7 +55,7 @@ const changePassword = async (req, res) => {
   }
 };
 
-// POST /api/v1/profile/extract-skills
+// POST profile/extract-skills
 // Reads the user's bio, sends it to HuggingFace NER model to detect skills,
 // saves the extracted skills back to the user's profile
 const extractSkills = async (req, res) => {
