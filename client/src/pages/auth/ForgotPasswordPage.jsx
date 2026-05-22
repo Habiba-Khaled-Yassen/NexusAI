@@ -6,7 +6,6 @@ import Spinner from '../../components/Spinner';
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  // Always show generic success — backend does the same to prevent enumeration
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
@@ -21,11 +20,10 @@ export default function ForgotPasswordPage() {
 
     setLoading(true);
     try {
-      // Backend always returns 200 even for unknown emails
       await api.post('/auth/forgot-password', { email });
       setSubmitted(true);
     } catch {
-      // Still show success to prevent email enumeration
+      // Always show success to prevent email enumeration
       setSubmitted(true);
     } finally {
       setLoading(false);
@@ -34,16 +32,16 @@ export default function ForgotPasswordPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <div className="min-h-screen flex items-center justify-center px-4">
         <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8 text-center">
-          <h2 className="text-2xl font-bold font-serif text-gray-900 mb-2">Check your email</h2>
+          <h2 className="text-2xl font-serif text-gray-900 mb-2">Check your email</h2>
           <p className="text-gray-600 mb-6">
             If an account exists for <strong>{email}</strong>, you'll receive a
             password reset link shortly.
           </p>
           <Link
             to="/login"
-            className="inline-block text-blue-600 font-medium hover:underline text-sm"
+            className="inline-block text-blue-500 font-medium hover:underline text-sm"
           >
             ← Back to login
           </Link>
@@ -53,10 +51,10 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <div className="bg-white w-full max-w-md rounded-2xl shadow-md p-8">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold font-serif text-gray-900">Forgot Password</h1>
+          <h1 className="text-3xl font-serif text-gray-900">Forgot Password</h1>
           <p className="text-gray-500 mt-1">
             Enter your email and we'll send you a reset link.
           </p>
@@ -72,7 +70,7 @@ export default function ForgotPasswordPage() {
               value={email}
               onChange={(e) => { setError(''); setEmail(e.target.value); }}
               placeholder="you@example.com"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm
+              className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm
                          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               autoComplete="email"
             />
@@ -89,16 +87,17 @@ export default function ForgotPasswordPage() {
             disabled={loading}
             className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400
                        text-white font-semibold rounded-lg py-2.5 text-sm
-                       transition-colors flex items-center justify-center gap-2"
+                       transition-colors flex items-center justify-center gap-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
-            {loading ? <Spinner size="sm" className="" /> : null}
+            {loading ? <Spinner size="sm" /> : null}
             {loading ? 'Sending…' : 'Send Reset Link'}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
           Remembered it?{' '}
-          <Link to="/login" className="text-blue-600 font-medium hover:underline">
+          <Link to="/login" className="text-blue-500 font-medium hover:underline">
             Back to login
           </Link>
         </p>
