@@ -33,29 +33,12 @@ export default function SavedJobsPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
-
-      <h1
-        className="text-3xl font-bold mb-8"
-        style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", color: '#3A0912' }}
-      >
-        Saved Jobs
-      </h1>
+      <h1 className="text-2xl font-bold mb-6" style={{ color: 'var(--burgundy-deep)' }}>Saved Jobs</h1>
 
       {jobs.length === 0 ? (
-        <div
-          className="rounded-2xl px-8 py-16 text-center"
-          style={{ backgroundColor: '#F2E8EA', border: '1px solid #EDE0CF' }}
-        >
-          <p className="text-sm mb-3" style={{ color: '#6B5244' }}>
-            You haven't saved any jobs yet.
-          </p>
-          <Link
-            to="/jobs"
-            className="text-sm font-medium hover:underline"
-            style={{ color: '#560E1B' }}
-          >
-            Browse Jobs →
-          </Link>
+        <div className="text-center py-20" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-lg mb-3">You haven't saved any jobs yet.</p>
+          <Link to="/jobs" className="underline text-sm" style={{ color: 'var(--burgundy)' }}>Browse Jobs</Link>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -64,12 +47,8 @@ export default function SavedJobsPage() {
               <JobCard job={job} />
               <button
                 onClick={() => handleUnsave(job._id)}
-                className="mt-2 w-full py-2 text-sm font-medium rounded-xl transition-opacity hover:opacity-80"
-                style={{
-                  backgroundColor: '#F2E8EA',
-                  color: '#560E1B',
-                  border: '1px solid #D0BBA0',
-                }}
+                className="mt-2 w-full py-2 text-sm rounded-lg transition font-medium"
+                style={{ background: 'var(--burgundy-soft)', color: 'var(--burgundy)', border: '1px solid rgba(86,14,27,0.2)' }}
               >
                 ✕ Unsave
               </button>

@@ -23,34 +23,41 @@ export default function MyApplicationsPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">My Applications</h1>
+      <h1 className="text-2xl font-bold mb-6" style={{ color: 'var(--burgundy-deep)' }}>My Applications</h1>
 
       {applications.length === 0 ? (
-        <div className="text-center py-20 text-gray-500">
+        <div className="text-center py-20" style={{ color: 'var(--text-muted)' }}>
           <p className="text-lg mb-3">You haven't applied to any jobs yet.</p>
-          <Link to="/jobs" className="text-blue-600 underline text-sm">Browse Jobs</Link>
+          <Link to="/jobs" className="underline text-sm" style={{ color: 'var(--burgundy)' }}>Browse Jobs</Link>
         </div>
       ) : (
         <div className="flex flex-col gap-4">
           {applications.map(app => (
-            <div key={app._id} className="bg-white rounded-xl shadow p-5 flex justify-between items-start gap-4">
+            <div key={app._id} className="bg-white rounded-xl p-5 flex justify-between items-start gap-4"
+              style={{ border: '1px solid var(--beige-light)', boxShadow: '0 2px 12px rgba(86,14,27,0.07)' }}>
               <div className="flex-1">
-                <h2 className="font-semibold text-gray-900 text-lg">
-                  <Link to={`/jobs/${app.job?._id}`} className="hover:text-blue-600 transition">
+                <h2 className="font-semibold text-lg">
+                  <Link
+                    to={`/jobs/${app.job?._id}`}
+                    className="transition"
+                    style={{ color: 'var(--burgundy-deep)' }}
+                    onMouseEnter={e => e.target.style.color = 'var(--burgundy)'}
+                    onMouseLeave={e => e.target.style.color = 'var(--burgundy-deep)'}
+                  >
                     {app.job?.title || 'Job'}
                   </Link>
                 </h2>
-                <p className="text-gray-500 text-sm mt-0.5">{app.job?.company}</p>
-                <p className="text-gray-400 text-xs mt-1">
+                <p className="text-sm mt-0.5" style={{ color: 'var(--text-mid)' }}>{app.job?.company}</p>
+                <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
                   {app.job?.location} · {app.job?.type}
                 </p>
                 {app.coverLetter && (
-                  <p className="text-green-600 text-xs mt-2">✓ Cover letter submitted</p>
+                  <p className="text-xs mt-2" style={{ color: '#1A6B3A' }}>✓ Cover letter submitted</p>
                 )}
               </div>
               <div className="text-right shrink-0">
                 <ApplicationStatusBadge status={app.status} />
-                <p className="text-gray-400 text-xs mt-2">
+                <p className="text-xs mt-2" style={{ color: 'var(--text-muted)' }}>
                   Applied {app.createdAt ? new Date(app.createdAt).toLocaleDateString() : 'Recently'}
                 </p>
               </div>
