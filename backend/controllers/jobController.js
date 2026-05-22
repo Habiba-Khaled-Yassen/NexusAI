@@ -194,18 +194,21 @@ const generateCoverLetter = async (req, res, next) => {
 
     const user = await User.findById(req.user._id);
 
-    const prompt = `Write a professional cover letter for a ${job.title} position at ${job.company}. The applicant has the following skills: ${user.skills?.join(', ') || 'various technical skills'}. Their background: ${user.bio || 'a motivated and detail-oriented professional'}. The job requires: ${job.requirements?.join(', ')}. Write a concise, professional cover letter in first person.`;
+    const prompt = `[INST] Write a professional cover letter for a ${job.title} position at ${job.company}. The applicant has these skills: ${user.skills?.join(', ') || 'various technical skills'}. Their background: ${user.bio || 'a motivated professional'}. The job requires: ${job.requirements?.join(', ')}. Write a concise cover letter in first person. [/INST]`;
 
-    const result = await hf.textGeneration({
-      model: 'HuggingFaceH4/zephyr-7b-beta',
-      inputs: prompt,
-      parameters: { max_new_tokens: 350, temperature: 0.7 },
-    });
-
-    const raw = result.generated_text || '';
-    const coverLetter = raw.replace(prompt, '').trim();
-
-    res.status(200).json({ success: true, coverLetter });
+    try {
+      const result = await hf.textGeneration({
+        model: 'mistralai/Mistral-7B-Instruct-v0.2',
+        inputs: prompt,
+        parameters: { max_new_tokens: 300, temperature: 0.7, return_full_text: false },
+      });
+      const coverLetter = result.generated_text?.trim() || '';
+      return res.status(200).json({ success: true, coverLetter });
+    } catch (hfError) {
+      // Fallback template if AI fails
+      const fallback = `Dear Hiring Manager,\n\nI am writing to express my interest in the ${job.title} position at ${job.company}. With my background in ${user.skills?.slice(0, 3).join(', ') || 'software development'}, I am confident in my ability to contribute effectively to your team.\n\n${user.bio || 'I am a motivated professional passionate about delivering high-quality work.'}\n\nThe opportunity to work on ${job.description?.slice(0, 100)}... aligns well with my career goals. I look forward to discussing how my skills can benefit ${job.company}.\n\nSincerely,\n${user.name}`;
+      return res.status(200).json({ success: true, coverLetter: fallback });
+    }
   } catch (err) {
     next(err);
   }
