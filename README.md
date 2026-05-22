@@ -1,3 +1,9 @@
+## Live Demo
+
+Frontend: https://giu-nexus-72uh.vercel.app
+Backend API: https://giu-nexus-phi.vercel.app
+
+
 # GIU-Nexus-
 
 ## GIU Nexus — AI-Powered Career & Talent Platform
